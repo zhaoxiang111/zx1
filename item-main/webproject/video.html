@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园音影播放区域</title>
+    <style>
+        /* 页面整体布局 */
+        .container {
+            display: flex;
+            width: 100%;
+            height: 500px; /* 可根据需求调整高度 */
+            background-color: #f0f5ff; /* 浅蓝背景，贴合校园风格 */
+        }D
+
+        /* 左侧导航栏样式 */
+        .nav {
+            width: 200px;
+            background-color: #e6f2ff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #0066cc;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 16px;
+         
+        }
+
+        .nav a:hover {
+            background-color: #b3d9ff;
+        }
+
+        /* 右侧视频区域样式 */
+        .video-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .video-area video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 保持视频比例 */
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 左侧导航栏 -->
+    <div class="nav">
+        <a href="#">招生信息网</a>
+        <a href="#">就业信息网</a>
+        <a href="#">留学服务网</a>
+        <a href="#">大美湘信院</a>
+        <a href="#">全景校园</a>
+    </div>
+
+    <!-- 右侧视频展示区域 -->
+    <div class="video-area">
+        <video controls>
+            <!-- 替换为实际视频地址，这里以示例视频为例 -->
+            <source src="https://www.hnuit.edu.cn/u/cms/www/202507/11175218xkfi.mp4" type="video/mp4">
+
+        </video>
+    </div>
+</div>
+</body>
+</html>

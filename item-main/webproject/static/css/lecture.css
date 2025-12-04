@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+body {
+    padding: 20px;
+    background-color: #f5f7fa;
+}
+.schedule-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.schedule-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+.schedule-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.week-date {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+.week-date span {
+    margin-right: 10px;
+    color: #666;
+}
+.date-picker {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+.mode-select {
+    margin-left: auto;
+}
+.mode-select select {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.schedule-table th, .schedule-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+.schedule-table th {
+    background-color: #e9f0f7;
+    font-weight: bold;
+    color: #333;
+}
+.schedule-table td {
+    color: #555;
+}
+.schedule-table td:hover {
+    background-color: #f0f9ff;
+}
+.course-item {
+    background-color: #d9edf7;
+    color: #31708f;
+    border-radius: 3px;
+    padding: 3px;
+    display: block;
+}
+.practice-item {
+    background-color: #fcf8e3;
+    color: #8a6d3b;
+    border-radius: 3px;
+    padding: 3px;
+    display: block;
+}

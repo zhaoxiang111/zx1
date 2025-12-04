@@ -1,0 +1,336 @@
+/* 返回顶部按钮模块化样式 */
+
+/* 默认样式 - 右下角 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #0066b3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 102, 179, 0.3);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.back-to-top:hover {
+    background-color: #004a80;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 102, 179, 0.4);
+}
+
+.back-to-top:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 102, 179, 0.3);
+}
+
+.back-to-top:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.2);
+}
+
+/* 左下角位置 */
+.back-to-top-left {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #0066b3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 102, 179, 0.3);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.back-to-top-left:hover {
+    background-color: #004a80;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 102, 179, 0.4);
+}
+
+.back-to-top-left:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 102, 179, 0.3);
+}
+
+.back-to-top-left:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.2);
+}
+
+/* 显示状态 */
+.back-to-top.show,
+.back-to-top-left.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 动画效果 */
+.back-to-top.animate,
+.back-to-top-left.animate {
+    animation: fadeInScale 0.3s ease;
+}
+
+.back-to-top.animate-out,
+.back-to-top-left.animate-out {
+    animation: fadeOutScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeOutScale {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* 主题变量支持 */
+:root {
+    --back-to-top-primary: #0066b3;
+    --back-to-top-secondary: #004a80;
+    --back-to-top-shadow: rgba(0, 102, 179, 0.3);
+    --back-to-top-shadow-hover: rgba(0, 102, 179, 0.4);
+    --back-to-top-focus: rgba(0, 102, 179, 0.2);
+}
+
+/* 使用CSS变量的主题 */
+.back-to-top-theme {
+    background-color: var(--back-to-top-primary);
+}
+
+.back-to-top-theme:hover {
+    background-color: var(--back-to-top-secondary);
+    box-shadow: 0 6px 20px var(--back-to-top-shadow-hover);
+}
+
+.back-to-top-theme:focus {
+    box-shadow: 0 0 0 3px var(--back-to-top-focus);
+}
+
+/* 自定义尺寸 */
+.back-to-top-small {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.back-to-top-large {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+}
+
+/* 方形按钮 */
+.back-to-top-square {
+    border-radius: 8px;
+}
+
+.back-to-top-square-left {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #0066b3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 102, 179, 0.3);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.back-to-top-square-left:hover {
+    background-color: #004a80;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 102, 179, 0.4);
+}
+
+/* 响应式设计 */
+
+/* 桌面端 */
+@media (min-width: 769px) {
+    .back-to-top,
+    .back-to-top-left {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+}
+
+/* 平板端 */
+@media (max-width: 768px) {
+    .back-to-top,
+    .back-to-top-left {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .back-to-top-left {
+        left: 20px;
+        right: auto;
+    }
+}
+
+/* 手机端 */
+@media (max-width: 480px) {
+    .back-to-top,
+    .back-to-top-left {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    .back-to-top-left {
+        left: 15px;
+        right: auto;
+    }
+    
+    .back-to-top-small,
+    .back-to-top-left.back-to-top-small {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+}
+
+/* 平板横屏适配 */
+@media (max-height: 600px) and (orientation: landscape) {
+    .back-to-top,
+    .back-to-top-left {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .back-to-top-left {
+        left: 15px;
+        right: auto;
+    }
+}
+
+/* 高分辨率屏幕优化 */
+@media (min-resolution: 2dppx) {
+    .back-to-top,
+    .back-to-top-left {
+        box-shadow: 0 2px 8px rgba(0, 102, 179, 0.2),
+                    0 1px 4px rgba(0, 102, 179, 0.1);
+    }
+    
+    .back-to-top:hover,
+    .back-to-top-left:hover {
+        box-shadow: 0 4px 12px rgba(0, 102, 179, 0.3),
+                    0 2px 6px rgba(0, 102, 179, 0.2);
+    }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    .back-to-top,
+    .back-to-top-left {
+        background-color: #005a94;
+        box-shadow: 0 4px 12px rgba(0, 90, 148, 0.4);
+    }
+    
+    .back-to-top:hover,
+    .back-to-top-left:hover {
+        background-color: #004a80;
+        box-shadow: 0 6px 20px rgba(0, 90, 148, 0.5);
+    }
+}
+
+/* 减少动画偏好支持 */
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top-left,
+    .back-to-top:hover,
+    .back-to-top:active,
+    .back-to-top.animate,
+    .back-to-top.animate-out,
+    .back-to-top-left:hover,
+    .back-to-top-left:active,
+    .back-to-top-left.animate,
+    .back-to-top-left.animate-out {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* 特殊位置偏移 */
+.back-to-top-offset {
+    bottom: 60px;
+}
+
+.back-to-top-left-offset {
+    left: 60px;
+}
+
+/* 加载状态 */
+.back-to-top-loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.back-to-top-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索历史演示 - 湖南信息学院</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/search2.css">
+    <style>
+        /* 全局样式变量 */
+        :root {
+            --primary-blue: #0066b3;
+            --secondary-blue: #004a80;
+            --text-red: #c8102e;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+        }
+
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部服务条 -->
+    <div class="top-service">
+        <div class="container service-inner">
+            <div class="form">
+                <input type="text" name="keyword" id="search-input" maxlength="20" placeholder="搜索...">
+                <input type="button" class="btn" value="" onclick="upSearch()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 头部校徽和导航 -->
+    <header class="header-main">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="https://www.hnuit.edu.cn/r/cms/www/default/images/logo2.png" alt="湖南信息学院校徽" style="width: 300px; height: 80px;">
+            </div>
+        </div>
+    </header>
+
+    <!-- 演示说明 -->
+    <main class="container" style="margin: 40px auto; text-align: center;">
+        <h1 style="color: var(--primary-blue); margin-bottom: 20px;">搜索历史自动显示功能演示</h1>
+        <p style="color: #666; margin-bottom: 30px;">点击搜索框查看搜索历史，输入关键词并搜索后会自动保存历史记录</p>
+        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; max-width: 600px; margin: 0 auto;">
+            <h3 style="margin-bottom: 15px;">功能说明：</h3>
+            <ul style="text-align: left; list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px;">✓ 搜索框获得焦点时，自动显示历史记录列表</li>
+                <li style="margin-bottom: 10px;">✓ 搜索框失去焦点时隐藏历史记录列表</li>
+                <li style="margin-bottom: 10px;">✓ 点击搜索按钮后，输入内容被加入搜索历史并保存至 localStorage</li>
+                <li style="margin-bottom: 10px;">✓ 重复内容不重复添加，自动移动至历史记录最前</li>
+                <li style="margin-bottom: 10px;">✓ 点击历史记录可将其填回搜索输入框</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer style="background-color: #1e293b; color: white; padding: 40px 0 20px; margin-top: 30px;">
+        <div class="container" style="text-align: center;">
+            <p>© 2024 湖南信息学院 版权所有</p>
+        </div>
+    </footer>
+
+    <script src="static/js/search2.js"></script>
+</body>
+</html>

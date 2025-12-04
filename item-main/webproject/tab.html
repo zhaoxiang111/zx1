@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政务办事系统</title>
+    <link rel="stylesheet" href="static/css/tab.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="service-container">
+        <!-- 头部区域 -->
+        <div class="service-header">
+            <h1><i class="fas fa-landmark"></i> 我要办理</h1>
+            
+            <!-- 搜索栏 -->
+            <div class="search-bar">
+                <select class="department-select">
+                    <option value="">请选择部门名称</option>
+                    <option value="school-office">学校办公室</option>
+                    <option value="info-center">信息中心</option>
+                    <option value="propaganda">宣传统战部</option>
+                    <option value="security">武装部（保卫处）</option>
+                </select>
+                <input type="text" class="search-input" placeholder="请输入办理事项">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="filter-btn"><i class="fas fa-filter"></i></button>
+            </div>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="service-body">
+            <!-- 左侧Tab标签栏 -->
+            <div class="tab-list">
+                <div class="tab-item active" data-tab="all">全部 <span>108</span></div>
+                <div class="tab-item" data-tab="public-service">公共服务 <span>9</span></div>
+                <div class="tab-item" data-tab="campus-life">校园生活 <span>21</span></div>
+                <div class="tab-item" data-tab="resource-service">资源服务 <span>9</span></div>
+                <div class="tab-item" data-tab="admin-service">行政服务 <span>4</span></div>
+                <div class="tab-item" data-tab="teaching-service">教学服务 <span>3</span></div>
+                <div class="tab-item" data-tab="student-service">学生服务 <span>6</span></div>
+                <div class="tab-item" data-tab="info-service">信息服务 <span>10</span></div>
+                <div class="tab-item" data-tab="scientific-service">科研服务 <span>8</span></div>
+                <div class="tab-item" data-tab="finance-service">财务服务 <span>6</span></div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="content-list">
+                <div class="tab-content active" id="all">
+                    <!-- 服务列表表格 -->
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>事项名称</th>
+                                <th>归属部门</th>
+                                <th>事项评分</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-newspaper"></i> 新闻</td>
+                                <td>学校办公室</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-calendar-alt"></i> 校历</td>
+                                <td>学校办公室</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-clock"></i> 作息时间</td>
+                                <td>学校办公室</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-wifi"></i> 全校校园</td>
+                                <td>信息中心</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-bullhorn"></i> 湘信头条</td>
+                                <td>宣传统战部</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-clipboard-check"></i> 审批助手</td>
+                                <td>信息中心</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fab fa-weixin"></i> 校园官方微博</td>
+                                <td>学校办公室、宣传统战部</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-phone-alt"></i> 办公电话</td>
+                                <td>学校办公室</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-video"></i> 监控视频查看审批</td>
+                                <td>武装部（保卫处）</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-robot"></i> AI小助手</td>
+                                <td>信息中心</td>
+                                <td><div class="star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div></td>
+                                <td class="actions">
+                                    <a href="#" class="guide-link">办事指南</a>
+                                    <button class="handle-btn">点击办理</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- 分页控件 -->
+                    <div class="pagination">
+                        <div class="page-info">
+                            共108条事项 第1/11页 每页10件事项
+                        </div>
+                        <div class="page-controls">
+                            <button class="page-btn">&lt;&lt;</button>
+                            <button class="page-btn">&lt;</button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <span>...</span>
+                            <button class="page-btn">11</button>
+                            <button class="page-btn">&gt;</button>
+                            <button class="page-btn">&gt;&gt;</button>
+                            <span>跳至</span>
+                            <input type="number" class="page-input" min="1" max="11" value="1">
+                            <button class="go-btn">GO</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 其他分类内容 -->
+                <div class="tab-content" id="public-service">
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>事项名称</th>
+                                <th>归属部门</th>
+                                <th>事项评分</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 公共服务数据 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tab-content" id="campus-life">
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>事项名称</th>
+                                <th>归属部门</th>
+                                <th>事项评分</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 校园生活数据 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 其他内容区域 -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="static/js/tab.js"></script>
+</body>
+</html>

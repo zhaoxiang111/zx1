@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园新闻</title>
+  
+  <!-- 外部资源引入 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/news.css">
+
+  <!-- Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e40af',
+            secondary: '#f97316',
+            neutral: {
+              100: '#f3f4f6',
+              200: '#e5e7eb',
+              700: '#374151',
+              800: '#1f2937',
+              900: '#111827'
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .text-balance { text-wrap: balance; }
+      .hover-lift { @apply transition-transform duration-300 hover:-translate-y-1; }
+      .card-shadow { @apply shadow-md hover:shadow-xl transition-shadow duration-300; }
+      .page-item-hidden { display: none; }
+      .line-clamp-3 { 
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-neutral-800">
+<div class="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
+  <!-- 版块标题 - 独立占据一行 -->
+  <div class="mb-8 md:mb-12">
+    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-900" id="transparency">
+      学校新闻
+    </h2>
+    <div class="flex items-center mt-2">
+      <span class="text-neutral-500 text-[clamp(1rem,2vw,1.25rem)] font-normal">/ News & Events</span>
+      <div class="ml-4 h-1 w-20 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- 新闻内容区域 - 改为左右布局（主新闻左，列表右） -->
+  <div class="flex flex-col md:flex-row gap-8 mb-12">
+    <!-- 左侧主新闻区域 - 调整宽度，内部改为文字左、图片右 -->
+    <div class="w-full md:w-[60%]">
+      <!-- 第1页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item" data-page="1">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/1" class="block hover-lift">我校成功举办第二十届校园科技文化艺术节</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            本届科技文化艺术节以"创新引领未来，文化浸润校园"为主题，涵盖了科技竞赛、文艺表演、学术讲座等多个板块。活动吸引了全校2000余名师生参与，展示了我校在科技创新与文化建设领域的丰硕成果，进一步营造了积极向上的校园氛围。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-10-28</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=1" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第2页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="2">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/7" class="block hover-lift">我校荣获"全国创新创业教育示范高校"称号</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            在最新公布的国家级教育示范高校评选中，我校凭借在创新创业教育领域的突出表现，成功荣获"全国创新创业教育示范高校"称号。这是对我校多年来坚持创新人才培养模式的充分肯定。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-10-12</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=7" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第3页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="3">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/12" class="block hover-lift">我校新增3个国家级一流本科专业建设点</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            教育部最新公布的国家级一流本科专业建设点名单中，我校新增3个专业入选，使我校国家级一流本科专业建设点总数达到12个，专业建设水平再上新台阶。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-28</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=12" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第4页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="4">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/17" class="block hover-lift">我校教师在国家级教学成果评选中荣获一等奖</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            在最新公布的国家级教学成果奖评选中，我校教师团队凭借"基于产教融合的应用型人才培养模式创新与实践"项目荣获一等奖，这是我校在教学改革领域取得的重大突破。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-15</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=17" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第5页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="5">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/22" class="block hover-lift">智慧校园建设取得阶段性成果，新系统上线运行</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            经过一年的建设，我校智慧校园项目取得重要进展，新一代校园管理系统正式上线运行，实现了教学、管理、服务等各环节的智能化升级，为师生提供更加便捷的校园体验。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-05</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=22" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧新闻列表区域 - 调整宽度，占比40% -->
+    <div class="w-full md:w-[40%]">
+      <div class="bg-white rounded-xl p-6 card-shadow h-full">
+        <h3 class="text-lg font-semibold text-neutral-800 mb-4">最新新闻</h3>
+        <ul class="space-y-6" id="newsList">
+          <!-- 第1页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/2" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                华为卓越工程师班打通成才就业之路
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-05-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/3" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                全球前2%顶尖科学家，他连续两年入选！
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-05-05
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/4" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                一波省级荣誉来袭，他们榜上有名！
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/5" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                安全重于泰山——校领导带队开展节前校园安全检查
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-20
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/6" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校领导赴华为湖南区域总部走访调研
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-16
+                </span>
+            </div>
+          </li>
+
+          <!-- 第2页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/7" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift" id="mental-health">
+                我校荣获"全国创新创业教育示范高校"称号
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-12
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/8" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                第十八届运动会圆满落幕，多项校纪录被打破
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/9" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                著名学者李教授莅临我校作学术报告
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-08
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/10" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校学子在全国大学生数学建模竞赛中斩获金奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-05
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/11" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                学校召开新学期教学工作会议，部署重点任务
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-01
+                </span>
+            </div>
+          </li>
+
+          <!-- 第3页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/12" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校新增3个国家级一流本科专业建设点
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/13" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                "校友返校日"活动成功举办，千余名校友回家
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-25
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/14" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                学校启动"十四五"规划中期评估工作
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-22
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/15" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift" id="programs">
+                我校图书馆新增百万册电子图书资源
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-20
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/16" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校园秋季招聘会成功举办，提供就业岗位8000余个
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-18
+                </span>
+            </div>
+          </li>
+
+          <!-- 第4页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/17" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校教师在国家级教学成果评选中荣获一等奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-15
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/18" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                智慧校园建设取得阶段性成果，新系统上线运行
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-12
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/19" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校与知名企业签署战略合作协议，共促产学研融合
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/20" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校园文化艺术节开幕，丰富多彩的活动等你来
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-08
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/21" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                2025级新生军训圆满结束，展现良好精神风貌
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-05
+                </span>
+            </div>
+          </li>
+
+          <!-- 第5页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/22" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift" id="research">
+                我校成功举办国际学术会议，多国专家学者参会
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-01
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/23" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift" id="mental-health">
+                学生创新创业项目在全国比赛中获金奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/24" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校新增三个本科专业获批，明年开始招生
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-25
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/25" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                后勤服务中心推出校园一卡通新功能，学生使用更便捷
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-22
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/26" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校体育场馆改造完成，全面开放使用
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-20
+                </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分页区域 -->
+  <div class="flex flex-col items-center mt-6 gap-4">
+    <nav class="inline-flex rounded-md shadow-sm flex-wrap justify-center" aria-label="分页">
+      <a href="#" class="relative inline-flex items-center px-3 py-2 rounded-l-md border border-neutral-200 bg-white text-sm font-medium text-neutral-500 hover:bg-neutral-50 transition-colors duration-200" id="prevPage">
+        <i class="fa fa-chevron-left text-xs"></i>
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-primary text-sm font-medium text-white page-link hover:opacity-90 transition-colors duration-200" data-page="1">
+        1
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="2">
+        2
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="3">
+        3
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="4">
+        4
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="5">
+        5
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 rounded-r-md border border-neutral-200 bg-white text-sm font-medium text-neutral-500 hover:bg-neutral-50 transition-colors duration-200" id="nextPage">
+        <i class="fa fa-chevron-right text-xs"></i>
+      </a>
+    </nav>
+
+    <a href="/news/all" class="inline-flex items-center text-primary hover:text-primary/80 font-medium transition-colors duration-300">
+      查看更多新闻
+      <i class="fa fa-long-arrow-right ml-2"></i>
+    </a>
+  </div>
+
+  <!-- 响应式分页样式 -->
+  <style>
+    /* 分页控件响应式样式 */
+    @media (max-width: 640px) {
+      .page-link {
+        padding: 0.375rem 0.75rem; /* 减小移动端按钮内边距 */
+        font-size: 0.75rem; /* 减小字体大小 */
+        min-width: 2rem; /* 设置最小宽度 */
+        text-align: center;
+      }
+
+      nav.inline-flex {
+        gap: 0.25rem; /* 减小按钮间距 */
+      }
+
+      /* 在小屏幕上隐藏页码文字，只显示图标 */
+      .page-link:not([data-page]) {
+        padding: 0.375rem 0.5rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .page-link[data-page] {
+        padding: 0.25rem 0.5rem; /* 更小屏幕下的按钮 */
+        min-width: 1.75rem;
+      }
+    }
+
+    /* 确保分页控件在超小屏幕上也能正常显示 */
+    @media (max-width: 320px) {
+      .page-link[data-page] {
+        padding: 0.25rem 0.375rem;
+        font-size: 0.7rem;
+        min-width: 1.5rem;
+      }
+    }
+
+    /* 新闻列表项响应式优化 */
+    @media (max-width: 640px) {
+      .news-list-item .flex-col {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+
+      .news-list-item .text-lg {
+        font-size: 1rem; /* 减小标题字体 */
+        line-height: 1.4;
+      }
+
+      .news-list-item .text-sm {
+        font-size: 0.75rem; /* 减小日期字体 */
+        margin-top: 0.25rem;
+      }
+    }
+  </style>
+</div>
+<script src="static/js/news.js"></script>
+</body>
+</html>

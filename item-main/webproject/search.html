@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索 - 湖南信息学院</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/search.css">
+    <style>
+        /* 全局样式变量 */
+        :root {
+            --primary-blue: #0066b3;
+            --secondary-blue: #004a80;
+            --text-red: #c8102e;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --neutral-100: #f5f5f5;
+            --neutral-200: #e0e0e0;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-600: #4b5563;
+            --neutral-700: #374151;
+        }
+
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部服务条 -->
+    <div class="top-service">
+        <div class="container service-inner">
+            <div class="form">
+                <input type="text" name="keyword" id="search-input" maxlength="20" placeholder="搜索...">
+                <input type="button" class="btn" value="" onclick="upSearch()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 头部校徽和导航 -->
+    <header class="header-main">
+        <div class="container header-inner">
+            <!-- 校徽和校名 -->
+            <div class="logo">
+                <img src="https://www.hnuit.edu.cn/r/cms/www/default/images/logo2.png" alt="湖南信息学院校徽" style="width: 300px; height: 80px;">
+            </div>
+        </div>
+    </header>
+
+    <!-- 搜索内容区 -->
+    <main class="container search-main">
+        <div class="search-header">
+            <h1>搜索</h1>
+            <p>输入关键词搜索相关内容</p>
+        </div>
+        
+        <section class="search-panel">
+            <div class="search-summary">
+                <div>
+                    <p>本次检索为您找到 <span id="result-total">0</span> 篇相关文章</p>
+                    <small id="result-hint">请输入关键词开始搜索</small>
+                </div>
+                <div class="search-input-chip" id="result-keyword-chip"></div>
+            </div>
+            <div class="search-toolbar">
+                <div class="filter-group" id="time-filter-group">
+                    <span class="filter-label">时间:</span>
+                    <button class="filter-btn active" data-range="all">全部</button>
+                    <button class="filter-btn" data-range="day">一天内</button>
+                    <button class="filter-btn" data-range="week">一周内</button>
+                    <button class="filter-btn" data-range="month">一月内</button>
+                    <button class="filter-btn" data-range="year">一年内</button>
+                </div>
+                <div class="sort-group" id="sort-group">
+                    <span class="filter-label">排序:</span>
+                    <button class="sort-btn" data-sort="relevance">相关度</button>
+                    <button class="sort-btn active" data-sort="time">发布时间</button>
+                </div>
+            </div>
+        </section>
+
+        <ul class="search-results" id="search-results">
+            <!-- 搜索结果将在这里显示 -->
+        </ul>
+        <div class="load-more-wrapper">
+            <button id="load-more-btn" class="load-more-btn">加载更多</button>
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-info">
+                <p>地址：湖南省长沙市望城区旺旺西路8号</p>
+                <p>电话：0731-88128888</p>
+                <p>邮箱：hnuit@hnuit.edu.cn</p>
+            </div>
+            <div class="copyright">
+                <p>© 2024 湖南信息学院 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/js/search.js"></script>
+</body>
+</html>
+

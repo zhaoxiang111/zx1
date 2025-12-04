@@ -1,0 +1,132 @@
+
+
+/* 时间筛选按钮 - 优化部分 */
+.filter-wrapper {
+    position: relative;
+    margin-left: 15px;
+}
+#timeFilterToggle {
+    display: none;
+}
+#timeFilterBtn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background-color: white;
+    border: 1px solid var(--border-gray);
+    border-radius: 4px;
+    color: var(--neutral-600);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+#timeFilterBtn:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+#timeFilterBtn .fa-chevron-down {
+    transition: transform 0.3s;
+}
+
+/* 时间筛选下拉框 - 优化部分 */
+#timeFilterDropdown {
+    background-color: white;
+    border-top: 1px solid var(--border-gray);
+    padding: 15px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+#timeFilterToggle:checked + #timeFilterBtn + #timeFilterDropdown {
+    max-height: 500px;
+    transition: max-height 0.3s ease-in;
+}
+#timeFilterToggle:checked + #timeFilterBtn .fa-chevron-down {
+    transform: rotate(180deg);
+}
+.time-filter-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+.quick-filter-group {
+    flex: 1 1 100%;
+    min-width: 100%;
+}
+.filter-group label {
+    display: block;
+    font-size: 14px;
+    color: var(--neutral-600);
+    margin-bottom: 5px;
+}
+.quick-filter-btn {
+    padding: 3px 10px;
+    /* 修复无效声明 */
+    border: 1px solid var(--neutral-300);
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.quick-filter-btn:hover, .quick-filter-btn:active {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+.quick-filter-btn:focus {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+    outline: none;
+}
+.filter-confirm {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.filter-confirm button {
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+#confirmFilter {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+}
+#confirmFilter:hover {
+    background-color: var(--secondary-blue);
+}
+#resetFilter {
+    background-color: white;
+    color: var(--neutral-600);
+    border: 1px solid var(--border-gray);
+}
+#resetFilter:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+#dateError {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-red);
+    display: none;
+}
+input:invalid + #dateError {
+    display: block;
+}

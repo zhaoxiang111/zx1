@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南信息学院 - 首页</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/eve.css">
+    <link rel="stylesheet" href="static/css/return.css">
+    <style>
+        /* 全局样式变量 */
+        :root {
+            --primary-blue: #0066b3;
+            --secondary-blue: #004a80;
+            --text-red: #c8102e;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --neutral-100: #f5f5f5;
+            --neutral-200: #e0e0e0;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-600: #4b5563;
+            --neutral-700: #374151;
+        }
+
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#f97316',
+                        neutral: {
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-balance { text-wrap: balance; }
+            .hover-lift { @apply transition-transform duration-300 hover:-translate-y-1; }
+            .card-shadow { @apply shadow-md hover:shadow-xl transition-shadow duration-300; }
+            .page-item-hidden { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部服务条 -->
+    <div class="top-service">
+        <div class="container service-inner">
+            <div class="service-links">
+                <a href="https://sso.hnuit.edu.cn/cas/login?service=https%3A%2F%2Feportal.hnuit.edu.cn%2Fehall%2Flogin">一站式服务平台</a>
+                <a href="https://onlines.hnuit.edu.cn/">教学资源一体化平台</a>
+                <a href="https://www.720yun.com/t/0bvkshdw5d9?scene_id=111463761">全景校园</a>
+            </div>
+            <div class="form">
+                <input type="text" name="keyword" id="headerKeyword" maxlength="20" placeholder="搜索...">
+                <input type="button" class="btn" value="" onclick="upSearch()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 顶部英雄横幅 -->
+    <header class="hero-banner">
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active"
+                 style="background-image: url('https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-12-11/1639205660131094023.jpg');"
+                 data-title="大美湘信院，湖光山色育英才"
+                 data-desc="湖光山色与现代校园交相辉映，智慧校园全面升级，创新与实践在此生根发芽。">
+            </div>
+            <div class="hero-slide"
+                 style="background-image: url('https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-09-18/1631929611250099508.jpg');"
+                 data-title="产教融合赋能学生成长"
+                 data-desc="教学楼与创新实验室交织成知识的星图，助力学生在工程实践与科研探索中破浪前行。">
+            </div>
+            <div class="hero-slide"
+                 style="background-image: url('https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-06-12/1623485052836003079.jpg');"
+                 data-title="体育与艺术并蓄的活力校园"
+                 data-desc="绿色跑道与现代场馆记录青春脚步，丰富的文体活动让校园生活更加精彩。">
+            </div>
+        </div>
+        <div class="hero-overlay">
+            <div class="container hero-nav-row">
+                <div class="logo hero-logo">
+                    <img src="https://www.hnuit.edu.cn/r/cms/www/default/images/logo2.png" alt="湖南信息学院校徽">
+                    <div class="hero-logo-text">
+                        <p>Hunan University of Information Technology</p>
+                        <span>创新 · 实践 · 融合 · 卓越</span>
+                    </div>
+                </div>
+                <nav class="main-nav hero-nav" aria-label="主导航">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="https://www.hnuit.edu.cn/p1/index.html">首页</a></li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/xxjj.html" aria-haspopup="true" aria-expanded="false">学校概况</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/xxjj.html">学校简介</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/xxjj.html">历史沿革</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/xxjj.html">学校领导</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/xxjj.html">发展规划</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/znjg.html" aria-haspopup="true" aria-expanded="false">职能机构</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/znjg.html">党政机构</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/znjg.html">群团组织</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/znjg.html">教学机构</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/znjg.html">教辅机构</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/znjg.html">附属单位</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/yxsz.html" aria-haspopup="true" aria-expanded="false">院系设置</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/yxsz.html">计算机学院</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/yxsz.html">电子信息学院</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/yxsz.html">商学院</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/yxsz.html">艺术设计学院</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/jxky.html" aria-haspopup="true" aria-expanded="false">教学科研</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/jxky.html">教学管理</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/jxky.html">科研平台</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/jxky.html">科研成果</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/zsjycy.html" aria-haspopup="true" aria-expanded="false">招生就业</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/zsjycy.html">本科招生</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/zsjycy.html">研究生招生</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/zsjycy.html">就业服务</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="https://www.hnuit.edu.cn/p1/djqt.html" aria-haspopup="true" aria-expanded="false">党建群团</a>
+                            <ul class="sub-menu">
+                                <li><a href="https://www.hnuit.edu.cn/p1/djqt.html">党建工作</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/djqt.html">团委工作</a></li>
+                                <li><a href="https://www.hnuit.edu.cn/p1/djqt.html">工会活动</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="https://www.hnuit.edu.cn/p1/zlzx.html">专栏专项</a></li>
+                        <li class="nav-item"><a href="https://www.hnuit.edu.cn/p1/bszn.html">办事指南</a></li>
+                        <li class="nav-item"><a href="ps center.html" class="user-center-btn">用户中心</a></li>
+                    </ul>
+                </nav>
+              
+            </div>
+            <div class="container hero-caption">
+                <div class="hero-caption-text">
+                    <span class="hero-tag">校园焦点</span>
+                    <h1 id="heroTitle">大美湘信院，湖光山色育英才</h1>
+                    <p id="heroDesc">湖光山色与现代校园交相辉映，智慧校园全面升级，创新与实践在此生根发芽。</p>
+                </div>
+                <div class="hero-controls" aria-label="轮播控制">
+                    <button class="hero-arrow" id="heroPrev" aria-label="上一张">
+                        <i class="fa fa-angle-left"></i>
+                    </button>
+                    <div class="hero-dots" id="heroDots"></div>
+                    <button class="hero-arrow" id="heroNext" aria-label="下一张">
+                        <i class="fa fa-angle-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 内容区 -->
+    <main class="content">
+
+        <!-- 科研成果与活动预告网格 -->
+        <div class="grid-content">
+            <!-- 最新科研成果 -->
+            <div class="grid-card">
+                <h3 class="grid-title">
+                    <span>最新科研成果</span>
+                    <a href="https://cse.hnuit.edu.cn/p112/zyrc/20201207/45763.html" class="more-link">更多 →</a>
+                </h3>
+                <div class="research-item">
+                    <img src="https://cse.hnuit.edu.cn/cse/upload/101090/upload/images/2020-12-07/1607309575010094421.png" alt="2025年省级软件竞赛一等奖" class="research-img">
+                    <p class="research-desc">蓝桥杯省级软件竞赛一等奖</p>
+                </div>
+            </div>
+
+            <!-- 近期活动预告 -->
+            <div class="grid-card">
+                <h3 class="grid-title">
+                    <span>近期活动预告</span>
+                    <a href="https://cse.hnuit.edu.cn/p112/xyxw.html" class="more-link">更多 →</a>
+                </h3>
+                <ul class="activity-list">
+                    <li>2025年校园科技文化节（6月10日-15日）</li>
+                    <li>人工智能前沿技术讲座（5月20日 14:30）</li>
+                    <li>毕业生就业双选会（5月28日 9:00）</li>
+                    <li>校园春季运动会（4月15日-16日）</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 新闻动态与校园公告网格 -->
+<section class="font-inter bg-gray-50 text-neutral-800">
+<div class="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
+  <!-- 版块标题 - 独立占据一行 -->
+  <div class="mb-8 md:mb-12">
+    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-900">
+      学校新闻
+    </h2>
+    <div class="flex items-center mt-2">
+      <span class="text-neutral-500 text-[clamp(1rem,2vw,1.25rem)] font-normal">/ News & Events</span>
+      <div class="ml-4 h-1 w-20 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- 新闻内容区域 - 改为左右布局（主新闻左，列表右） -->
+  <div class="flex flex-col md:flex-row gap-8 mb-12">
+    <!-- 左侧主新闻区域 - 调整宽度，内部改为文字左、图片右 -->
+    <div class="w-full md:w-[60%]">
+      <!-- 第1页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item" data-page="1">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/1" class="block hover-lift">我校成功举办第二十届校园科技文化艺术节</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            本届科技文化艺术节以"创新引领未来，文化浸润校园"为主题，涵盖了科技竞赛、文艺表演、学术讲座等多个板块。活动吸引了全校2000余名师生参与，展示了我校在科技创新与文化建设领域的丰硕成果，进一步营造了积极向上的校园氛围。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-10-28</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=1" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第2页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="2">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/7" class="block hover-lift">我校荣获"全国创新创业教育示范高校"称号</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            在最新公布的国家级教育示范高校评选中，我校凭借在创新创业教育领域的突出表现，成功荣获"全国创新创业教育示范高校"称号。这是对我校多年来坚持创新人才培养模式的充分肯定。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-10-12</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=7" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第3页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="3">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/12" class="block hover-lift">我校新增3个国家级一流本科专业建设点</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            教育部最新公布的国家级一流本科专业建设点名单中，我校新增3个专业入选，使我校国家级一流本科专业建设点总数达到12个，专业建设水平再上新台阶。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-28</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=12" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第4页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="4">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/17" class="block hover-lift">我校教师在国家级教学成果评选中荣获一等奖</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            在最新公布的国家级教学成果奖评选中，我校教师团队凭借"基于产教融合的应用型人才培养模式创新与实践"项目荣获一等奖，这是我校在教学改革领域取得的重大突破。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-15</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=17" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+
+      <!-- 第5页主新闻 -->
+      <div class="bg-white rounded-xl overflow-hidden card-shadow h-full flex flex-col md:flex-row main-news-item page-item-hidden" data-page="5">
+        <!-- 主新闻文字区域 - 移至左侧，占比55% -->
+        <div class="w-full md:w-[55%] p-6 flex flex-col justify-center">
+          <span class="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3 w-fit">
+            重点新闻
+          </span>
+          <h3 class="text-xl md:text-2xl font-bold text-neutral-900 mb-4 hover:text-primary transition-colors duration-300">
+            <a href="/news/detail/22" class="block hover-lift">智慧校园建设取得阶段性成果，新系统上线运行</a>
+          </h3>
+          <p class="text-neutral-600 text-sm mb-6 line-clamp-3">
+            经过一年的建设，我校智慧校园项目取得重要进展，新一代校园管理系统正式上线运行，实现了教学、管理、服务等各环节的智能化升级，为师生提供更加便捷的校园体验。
+          </p>
+          <div class="flex items-center text-neutral-500 text-sm">
+            <i class="fa fa-calendar-o mr-2"></i>
+            <span>2025-09-05</span>
+          </div>
+        </div>
+
+        <!-- 主新闻图片 - 移至右侧，占比45% -->
+        <div class="w-full md:w-[45%] relative overflow-hidden">
+          <img src="https://picsum.photos/800/600?random=22" alt="校园重点新闻图片"
+               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-l from-black/60 to-transparent opacity-70"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧新闻列表区域 - 调整宽度，占比40% -->
+    <div class="w-full md:w-[40%]">
+      <div class="bg-white rounded-xl p-6 card-shadow h-full">
+        <h3 class="text-lg font-semibold text-neutral-800 mb-4">最新新闻</h3>
+        <ul class="space-y-6" id="newsList">
+          <!-- 第1页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/2" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                华为卓越工程师班打通成才就业之路
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-05-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/3" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                全球前2%顶尖科学家，他连续两年入选！
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-05-05
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/4" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                一波省级荣誉来袭，他们榜上有名！
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/5" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                安全重于泰山——校领导带队开展节前校园安全检查
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-20
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 news-list-item" data-page="1">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/6" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校领导赴华为湖南区域总部走访调研
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-04-16
+                </span>
+            </div>
+          </li>
+
+          <!-- 第2页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/7" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校荣获"全国创新创业教育示范高校"称号
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-12
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/8" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                第十八届运动会圆满落幕，多项校纪录被打破
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/9" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                著名学者李教授莅临我校作学术报告
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-08
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/10" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校学子在全国大学生数学建模竞赛中斩获金奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-05
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="2">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/11" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                学校召开新学期教学工作会议，部署重点任务
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-10-01
+                </span>
+            </div>
+          </li>
+
+          <!-- 第3页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/12" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校新增3个国家级一流本科专业建设点
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/13" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                "校友返校日"活动成功举办，千余名校友回家
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-25
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/14" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                学校启动"十四五"规划中期评估工作
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-22
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/15" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校图书馆新增百万册电子图书资源
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-20
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/16" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校园秋季招聘会成功举办，提供就业岗位8000余个
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-18
+                </span>
+            </div>
+          </li>
+
+          <!-- 第4页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/17" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校教师在国家级教学成果评选中荣获一等奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-15
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/18" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                智慧校园建设取得阶段性成果，新系统上线运行
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-12
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/19" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校与知名企业签署战略合作协议，共促产学研融合
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-10
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/20" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                校园文化艺术节开幕，丰富多彩的活动等你来
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-08
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/21" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                2025级新生军训圆满结束，展现良好精神风貌
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-05
+                </span>
+            </div>
+          </li>
+
+          <!-- 第5页新闻 -->
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/22" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校成功举办国际学术会议，多国专家学者参会
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-09-01
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/23" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                学生创新创业项目在全国比赛中获金奖
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-28
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/24" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校新增三个本科专业获批，明年开始招生
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-25
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/25" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                后勤服务中心推出校园一卡通新功能，学生使用更便捷
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-22
+                </span>
+            </div>
+          </li>
+
+          <li class="border-b border-neutral-100 pb-6 last:border-0 last:pb-0 page-item-hidden news-list-item" data-page="5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <a href="/news/detail/26" class="text-lg font-semibold text-neutral-800 hover:text-primary transition-colors duration-300 hover-lift">
+                我校体育场馆改造完成，全面开放使用
+              </a>
+              <span class="text-neutral-500 text-sm whitespace-nowrap">
+                  2025-08-20
+                </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分页区域 -->
+  <div class="flex flex-col items-center mt-6 gap-4">
+    <nav class="inline-flex rounded-md shadow-sm flex-wrap justify-center" aria-label="分页">
+      <a href="#" class="relative inline-flex items-center px-3 py-2 rounded-l-md border border-neutral-200 bg-white text-sm font-medium text-neutral-500 hover:bg-neutral-50 transition-colors duration-200" id="prevPage">
+        <i class="fa fa-chevron-left text-xs"></i>
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-primary text-sm font-medium text-white page-link hover:opacity-90 transition-colors duration-200" data-page="1">
+        1
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="2">
+        2
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="3">
+        3
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="4">
+        4
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors duration-200 page-link" data-page="5">
+        5
+      </a>
+      <a href="#" class="relative inline-flex items-center px-3 py-2 rounded-r-md border border-neutral-200 bg-white text-sm font-medium text-neutral-500 hover:bg-neutral-50 transition-colors duration-200" id="nextPage">
+        <i class="fa fa-chevron-right text-xs"></i>
+      </a>
+    </nav>
+
+    <a href="/news/all" class="inline-flex items-center text-primary hover:text-primary/80 font-medium transition-colors duration-300">
+      查看更多新闻
+      <i class="fa fa-long-arrow-right ml-2"></i>
+    </a>
+  </div>
+
+  <!-- 响应式分页样式 -->
+  <style>
+    /* 分页控件响应式样式 */
+    @media (max-width: 640px) {
+      .page-link {
+        padding: 0.375rem 0.75rem; /* 减小移动端按钮内边距 */
+        font-size: 0.75rem; /* 减小字体大小 */
+        min-width: 2rem; /* 设置最小宽度 */
+        text-align: center;
+      }
+
+      nav.inline-flex {
+        gap: 0.25rem; /* 减小按钮间距 */
+      }
+
+      /* 在小屏幕上隐藏页码文字，只显示图标 */
+      .page-link:not([data-page]) {
+        padding: 0.375rem 0.5rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .page-link[data-page] {
+        padding: 0.25rem 0.5rem; /* 更小屏幕下的按钮 */
+        min-width: 1.75rem;
+      }
+    }
+
+    /* 确保分页控件在超小屏幕上也能正常显示 */
+    @media (max-width: 320px) {
+      .page-link[data-page] {
+        padding: 0.25rem 0.375rem;
+        font-size: 0.7rem;
+        min-width: 1.5rem;
+      }
+    }
+
+    /* 新闻列表项响应式优化 */
+    @media (max-width: 640px) {
+      .news-list-item .flex-col {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+
+      .news-list-item .text-lg {
+        font-size: 1rem; /* 减小标题字体 */
+        line-height: 1.4;
+      }
+
+      .news-list-item .text-sm {
+        font-size: 0.75rem; /* 减小日期字体 */
+        margin-top: 0.25rem;
+      }
+    }
+  </style>
+</div>
+<script src="static/js/news.js"></script>
+</section>
+
+
+        </div>
+
+        <!-- 校园活动列表区域 -->
+        <div class="campus-activities">
+            <div class="activities-header">
+                <h3 class="activities-title">业务系统</h3>
+
+                <!-- 活动类型标签 -->
+                <div class="activity-tags">
+                    <a href="https://xg.hnuit.edu.cn/xsfw/sys/emaphome/portal/index.do" class="activity-tag">学工系统</a>
+                    <a href="https://jwgl.hnuit.edu.cn/jsxsd/framework/xsMain.jsp" class="activity-tag">教务系统</a>
+                    <a href="http://10.128.11.133:8088/NMIS/cas_login.html" class="activity-tag">科研系统</a>
+                    <a href="https://4m.hnuit.edu.cn/#/?token=TKPe5cbae7f5c17f8b95647a338f6684a2e" class="activity-tag">4M系统</a>
+                </div>
+            </div>
+
+            <!-- 活动列表 -->
+            <div class="activities-container">
+                <div class="activities-list" id="activitiesList">
+                    <!-- 活动项1：社团文化节开幕式（带跳转链接） -->
+                    <div class="activity-item" data-id="1" data-date="2025-05-20" data-type="club" data-link="https://cse.hnuit.edu.cn/p112/hdgg/20250510/club-festival.html">
+                        <div class="activity-image">
+                            <img src="https://picsum.photos/seed/festival/600/400" alt="社团文化节开幕式">
+                            <span class="activity-type type-club">社团活动</span>
+                        </div>
+                        <div class="activity-info">
+                            <h4 class="activity-title">社团文化节开幕式</h4>
+                            <div class="activity-meta">
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-calendar"></i>
+                                    <span>2025-05-20 18:30</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span>学校大礼堂</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-user-o"></i>
+                                    <span>主办：校社团联合会</span>
+                                </div>
+                            </div>
+                            <p class="activity-desc">
+                                社团文化节开幕式将展示我校各类社团的风采，包含精彩的文艺表演、社团成果展示等环节，是了解校园社团文化的绝佳机会。
+                            </p>
+                            <span class="activity-more">
+                            查看详情 <i class="fa fa-angle-right"></i>
+                        </span>
+                        </div>
+                    </div>
+
+                    <!-- 活动项2：人工智能前沿讲座（带跳转链接） -->
+                    <div class="activity-item" data-id="2" data-date="2025-04-10" data-type="academic" data-link="https://cse.hnuit.edu.cn/p112/jxdt/20250405/ai-lecture.html">
+                        <div class="activity-image">
+                            <img src="https://picsum.photos/seed/ai/600/400" alt="人工智能前沿讲座">
+                            <span class="activity-type type-academic">学术讲座</span>
+                        </div>
+                        <div class="activity-info">
+                            <h4 class="activity-title">人工智能前沿与应用讲座</h4>
+                            <div class="activity-meta">
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-calendar"></i>
+                                    <span>2025-04-10 14:00</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span>图书馆报告厅</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-user-o"></i>
+                                    <span>主讲：李教授（清华大学）</span>
+                                </div>
+                            </div>
+                            <p class="activity-desc">
+                                本次讲座将介绍人工智能领域的最新研究进展和实际应用案例，探讨AI技术对未来社会的影响，适合对人工智能感兴趣的师生参加。
+                            </p>
+                            <span class="activity-more">
+                            查看详情 <i class="fa fa-angle-right"></i>
+                        </span>
+                        </div>
+                    </div>
+
+                    <!-- 活动项3：Python编程大赛（新增，带跳转链接） -->
+                    <div class="activity-item" data-id="3" data-date="2025-06-08" data-type="academic" data-link="https://cse.hnuit.edu.cn/p112/zyrc/20250830/93594.html">
+                        <div class="activity-image">
+                            <img src="https://picsum.photos/seed/python/600/400" alt="Python编程大赛">
+                            <span class="activity-type type-academic">学术讲座</span>
+                        </div>
+                        <div class="activity-info">
+                            <h4 class="activity-title">第二届Python编程大赛</h4>
+                            <div class="activity-meta">
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-calendar"></i>
+                                    <span>2025-06-08 9:00</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span>实验楼302机房</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-user-o"></i>
+                                    <span>主办：计算机学院</span>
+                                </div>
+                            </div>
+                            <p class="activity-desc">
+                                面向全校学生的编程竞赛，涵盖算法设计、数据分析等题型，获奖选手可获得校级证书及企业实习推荐机会。
+                            </p>
+                            <span class="activity-more">
+                            查看详情 <i class="fa fa-angle-right"></i>
+                        </span>
+                        </div>
+                    </div>
+
+                    <!-- 活动项4：志愿者招募活动（新增，带跳转链接） -->
+                    <div class="activity-item" data-id="4" data-date="2025-05-25" data-type="club" data-link="https://cse.hnuit.edu.cn/p112/zyhd/20250515/volunteer.html">
+                        <div class="activity-image">
+                            <img src="https://picsum.photos/seed/volunteer/600/400" alt="志愿者招募活动">
+                            <span class="activity-type type-club">社团活动</span>
+                        </div>
+                        <div class="activity-info">
+                            <h4 class="activity-title">社区服务志愿者招募</h4>
+                            <div class="activity-meta">
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-calendar"></i>
+                                    <span>2025-05-25 至 2025-06-25</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span>长沙县星沙街道</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-user-o"></i>
+                                    <span>主办：校志愿者协会</span>
+                                </div>
+                            </div>
+                            <p class="activity-desc">
+                                招募校园志愿者参与社区老人关怀、环境整治等服务，累计服务时长可计入第二课堂学分，优秀者授予“星级志愿者”称号。
+                            </p>
+                            <span class="activity-more">
+                            查看详情 <i class="fa fa-angle-right"></i>
+                        </span>
+                        </div>
+                    </div>
+
+                    <!-- 活动项5：心理健康讲座（新增，带跳转链接） -->
+                    <div class="activity-item" data-id="5" data-date="2025-06-15" data-type="academic" data-link="https://cse.hnuit.edu.cn/p112/xsgl/20250601/mental-health.html">
+                        <div class="activity-image">
+                            <img src="https://picsum.photos/seed/mental/600/400" alt="心理健康讲座">
+                            <span class="activity-type type-academic">学术讲座</span>
+                        </div>
+                        <div class="activity-info">
+                            <h4 class="activity-title">大学生心理健康调适讲座</h4>
+                            <div class="activity-meta">
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-calendar"></i>
+                                    <span>2025-06-15 19:00</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span>学生活动中心</span>
+                                </div>
+                                <div class="activity-meta-item">
+                                    <i class="fa fa-user-o"></i>
+                                    <span>主讲：王教授（中南大学）</span>
+                                </div>
+                            </div>
+                            <p class="activity-desc">
+                                针对学业压力、人际关系等常见心理问题，提供科学调适方法，帮助学生提升心理韧性，保持积极心态。
+                            </p>
+                            <span class="activity-more">
+                            查看详情 <i class="fa fa-angle-right"></i>
+                        </span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 分页 -->
+                <!-- 分页控件（绑定分页事件） -->
+                <div class="pagination" id="activityPagination">
+                    <button class="pagination-btn prev disabled" id="prevPageBtn" type="button">
+                        <i class="fa fa-angle-left"></i>
+                    </button>
+                    <button class="pagination-btn active" data-page="1" type="button">1</button>
+                    <button class="pagination-btn" data-page="2" type="button">2</button>
+                    <button class="pagination-btn next" id="nextPageBtn" type="button">
+                        <i class="fa fa-angle-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 快速链接区域 -->
+       
+
+        <!-- 校园大事记 时间线 -->
+        <section class="timeline-section">
+            <h3 class="links-title">领导关怀</h3>
+            <div class="timeline">
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-01-15</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片1" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">校园开放日活动</h3>
+                            <p class="event-description">学校成功举办校园开放日活动，吸引了众多学生和家长前来参观，展示了学校的教学设施和校园文化。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-03-20</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片2" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">春季运动会</h3>
+                            <p class="event-description">学校举办了一年一度的春季运动会，学生们积极参与各项体育比赛，展现了青春活力和团队精神。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-05-10</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片3" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">学术讲座系列</h3>
+                            <p class="event-description">学校邀请了多位知名学者举办学术讲座，为师生提供了宝贵的学习交流机会，促进了学术氛围的建设。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园音影播放区域 -->
+        <section class="video-play-section">
+            <div class="container">
+            
+                <div class="video-play-container">
+                    <!-- 左侧快速链接区域（纵向排列） -->
+                    <div class="video-quick-links">
+                        <div class="video-links-vertical">
+                            <a href="https://jwc.hnuit.edu.cn/p97/index.html" class="video-link-item">招生信息网</a>
+                            <a href="#" class="video-link-item">就业信息网</a>
+                            <a href="#" class="video-link-item">留学服务网</a>
+                            <a href="#" class="video-link-item">大美湘信院</a>
+                            <a href="#" class="video-link-item">全景校园</a>
+                        </div>
+                    </div>
+                    <!-- 右侧视频展示区域 -->
+                    <div class="video-display-area">
+                        <div class="video-player-wrapper">
+                            <video controls style="width: 100%; max-width: 800px; height: auto; border-radius: 8px;">
+                                <!-- 替换为实际视频地址，这里以示例视频为例 -->
+                                <source src="https://www.hnuit.edu.cn/u/cms/www/202507/11175218xkfi.mp4" type="video/mp4">
+
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园风光展示 -->
+        <div class="campus-gallery">
+            <h3 class="gallery-title">校园风光</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-06-12/1623485052836003079.jpg" >
+                    <div class="gallery-caption">汇智楼</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-09-18/1631929611250099508.jpg" >
+                    <div class="gallery-caption">体育馆</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-12-03/1638518742581039448.jpg" >
+                    <div class="gallery-caption">励智楼</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.hnuit.edu.cn/www/upload/101029/upload/images/2021-12-03/1638518416826028532.jpg" >
+                    <div class="gallery-caption">放歌桥</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 搜索结果区域 -->
+    <section class="search-results-section" id="search-results" style="display: none;">
+        <div class="container">
+            <div class="search-results-header">
+                <h3 class="search-results-title">搜索结果</h3>
+                <span class="search-results-count">找到 <span id="result-count">0</span> 条结果</span>
+            </div>
+            <div id="search-results-content">
+                <!-- 搜索结果将在这里显示 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer>
+        <div class="container">
+            <p>邮编：410151  信箱: webmaster@hnuit.edu.cn    招聘邮箱：hr_hnisc@163.com     招生热线：0731-84098666   传真：0731-84098777    地址：国家级长沙经济技术开发区毛塘工业园湖南信息学院</p>
+            <p>Copyright 2004-2021 湖南信息学院 备案序号：湘教QS4_201212_010026 | <a href="https://beian.miit.gov.cn" target="_blank" >湘ICP备05002975号-2</a> / 许可证号：A10010065</p>
+        </div>
+    </footer>
+
+    <script src="static/js/eve.js"></script>
+    <script src="static/js/return.js"></script>
+    <script src="static/js/search.js"></script>
+    <script>
+        // 初始化返回顶部按钮功能
+        if (typeof BackToTop !== 'undefined') {
+            BackToTop.init({
+                threshold: 200,
+                duration: 600,
+                easing: 'easeOutCubic'
+            });
+        }
+        
+        // 初始化主页搜索功能
+        if (typeof SearchManager !== 'undefined' && window.location.pathname === '/eve.html') {
+            SearchManager.initHomePageSearch();
+        }
+    </script>
+    </body>
+    
+
+</html>

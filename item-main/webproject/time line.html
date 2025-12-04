@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>领导关怀</title>
+    <style>
+        /* 全局样式变量 */
+        :root {
+            --primary-blue: #0066b3;
+            --secondary-blue: #004a80;
+            --text-red: #c8102e;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+        }
+
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 校园大事记 纵向时间轴样式 */
+        .timeline-section {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+
+        .timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* 纵向时间轴线条 */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, #4285f4, #34a853, #fbbc05, #ea4335);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .event {
+            display: flex;
+            margin-bottom: 80px;
+            position: relative;
+            align-items: flex-start;
+        }
+
+        /* 奇数项：左侧文字，右侧图片 */
+        .event:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        /* 偶数项：左侧图片，右侧文字 */
+        .event:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .event-content {
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 2;
+        }
+
+        .event-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .event-time {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4285f4;
+            display: block;
+            margin-bottom: 10px;
+            padding: 5px 12px;
+            background: #f0f7ff;
+            border-radius: 20px;
+            border-left: 4px solid #4285f4;
+        }
+
+        .event-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .event-text {
+            text-align: left;
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .event-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 时间节点圆点 */
+        .event::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4285f4;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px #4285f4;
+            z-index: 2;
+        }
+
+        /* 连接线 */
+        .event::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 80px;
+            background: #4285f4;
+            z-index: 1;
+        }
+
+        /* 第一个事件不需要上连接线 */
+        .event:first-child::before {
+            top: 50%;
+            height: 50%;
+        }
+
+        /* 最后一个事件不需要下连接线 */
+        .event:last-child::before {
+            height: 50%;
+            bottom: 50%;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .event {
+                flex-direction: column !important;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .event-content {
+                width: 90%;
+                margin-bottom: 20px;
+            }
+            
+            .event::after {
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .event::before {
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 20px;
+                width: 2px;
+            }
+            
+            .event:first-child::before {
+                display: none;
+            }
+            
+            .event:last-child::before {
+                display: none;
+            }
+        }
+
+        /* 页面标题样式 */
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin: 40px 0 20px;
+            font-weight: 600;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">领导关怀</h1>
+        <!-- 校园大事记 时间线 -->
+        <section class="timeline-section">
+            <div class="timeline">
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-01-15</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片1" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">校园开放日活动</h3>
+                            <p class="event-description">学校成功举办校园开放日活动，吸引了众多学生和家长前来参观，展示了学校的教学设施和校园文化。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-03-20</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片2" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">春季运动会</h3>
+                            <p class="event-description">学校举办了一年一度的春季运动会，学生们积极参与各项体育比赛，展现了青春活力和团队精神。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-content">
+                        <span class="event-time">2023-05-10</span>
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f0d5060de5174be9be452232366ae6ad.png~tplv-a9rns2rl98-24-95-exif:1080:1080.png?rcl=20251101130607A07A42472CB7779D0C1B&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1762578367&x-signature=HjrMEpPspVq5Nq5kBGrAzhhrVaI%3D" alt="事件图片3" class="event-img">
+                        <div class="event-text">
+                            <h3 class="event-title">学术讲座系列</h3>
+                            <p class="event-description">学校邀请了多位知名学者举办学术讲座，为师生提供了宝贵的学习交流机会，促进了学术氛围的建设。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

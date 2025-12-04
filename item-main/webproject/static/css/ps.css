@@ -1,0 +1,393 @@
+@layer utilities {
+    .content-auto {
+        content-visibility: auto;
+    }
+    .card-shadow {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    .nav-active {
+        @apply border-b-2 border-white font-medium;
+    }
+    /* 关键：日历今天高亮样式（必须保留） */
+    .calendar-day-active {
+        @apply bg-primary text-white rounded-full; /* 蓝色背景+白色文字 */
+    }
+}
+
+/* 日历网格布局 */
+#calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7列（对应星期） */
+    gap: 2px; /* 格子间距，避免拥挤 */
+}
+
+/* 日历日期格子样式 */
+#calendarGrid > div {
+    min-height: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+/* 当前月日期样式 */
+#calendarGrid > div:not(.text-gray-400) {
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+#calendarGrid > div:not(.text-gray-400):hover {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+/* 非当前月日期样式 */
+#calendarGrid > div.text-gray-400 {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* 事件标记样式 */
+.event-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    margin-top: 0.125rem;
+}
+
+/* 日历头部样式 */
+#calendarGrid + div {
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+/* 日历控制按钮样式 */
+#prevMonth, #nextMonth {
+    transition: all 0.2s ease-in-out;
+}
+
+#prevMonth:hover, #nextMonth:hover {
+    background-color: #f1f5f9;
+    transform: scale(1.05);
+}
+
+/* 今天按钮样式 */
+#todayBtn {
+    transition: all 0.2s ease-in-out;
+}
+
+#todayBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    #calendarGrid > div {
+        min-height: 2.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .event-dot {
+        width: 0.25rem;
+        height: 0.25rem;
+    }
+}
+
+/* 脉冲动画效果 */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+}
+
+/* 日历日期点击效果 */
+#calendarGrid > div:not(.text-gray-400):active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* 信息管理面板 */
+.info-panel {
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+.info-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.info-panel__header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.info-panel__header p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.info-panel__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    color: #3b82f6;
+    background: #f8fafc;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.info-panel__action:hover {
+    background: #e0edff;
+    border-color: #cddffc;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    padding: 20px 24px;
+    gap: 18px;
+    background: #fff;
+}
+
+.info-row + .info-row {
+    border-top: 1px solid #f1f5f9;
+}
+
+.info-row__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.info-row__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+}
+
+.info-row__icon--primary { background: rgba(59, 130, 246, 0.12); color: #2563eb; }
+.info-row__icon--warning { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+.info-row__icon--accent { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.info-row__icon--danger { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
+
+.info-row__label {
+    font-weight: 600;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.info-row__desc {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.info-row__value {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 15px;
+}
+
+.info-edit-btn {
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.info-edit-btn:hover {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.08);
+}
+
+@media (max-width: 768px) {
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .info-row__value {
+        font-size: 14px;
+        color: #4b5563;
+    }
+
+    .info-edit-btn {
+        justify-self: flex-start;
+    }
+}
+
+/* 信息弹窗 */
+.info-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.info-modal.show {
+    display: flex;
+}
+
+.info-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.info-modal__dialog {
+    position: relative;
+    width: min(420px, 90vw);
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 40px 60px rgba(15, 23, 42, 0.15);
+    z-index: 1;
+    animation: modal-pop 0.25s ease;
+}
+
+.info-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border: none;
+    background: rgba(148, 163, 184, 0.15);
+    color: #475569;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.info-modal__header h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.info-modal__header p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+.info-modal__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.info-modal__field input {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-modal__field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.info-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.info-modal__error {
+    min-height: 18px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.info-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-outline,
+.btn-primary {
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+}
+
+.btn-outline:hover {
+    border-color: #cbd5f5;
+    color: #1f2937;
+}
+
+.btn-primary {
+    border: none;
+    background: linear-gradient(120deg, #fbbf24, #f59e0b);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.25);
+}
+
+.btn-primary:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+@keyframes modal-pop {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

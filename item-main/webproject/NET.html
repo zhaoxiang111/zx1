@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业务系统注册</title>
+    <link rel="stylesheet" href="static/css/NET.css">
+</head>
+<body>
+    <main class="net-wrapper">
+        <section class="biz-system">
+            <div class="biz-header">
+                <div>
+                    <p class="net-tag">业务系统</p>
+                    <h2>常用业务入口</h2>
+                    <p class="net-subtitle">点击左右箭头查看更多功能</p>
+                </div>
+                <div class="biz-controls">
+                    <button class="biz-arrow" data-direction="prev" aria-label="向左滑动">
+                        <span>&lt;</span>
+                    </button>
+                    <button class="biz-arrow" data-direction="next" aria-label="向右滑动">
+                        <span>&gt;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="biz-window">
+                <ul class="biz-track">
+                    <li class="biz-item">
+                        <div class="biz-icon">OA</div>
+                        <p>OA系统</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">学工</div>
+                        <p>学工系统</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">教务</div>
+                        <p>教务系统</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">科研</div>
+                        <p>科研系统</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">教学</div>
+                        <p>教学保障</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">在线</div>
+                        <p>在线教学</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">人事</div>
+                        <p>人事管理</p>
+                    </li>
+                    <li class="biz-item">
+                        <div class="biz-icon">财务</div>
+                        <p>财务报销</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section class="net-card">
+            <header>
+                <p class="net-tag">登录</p>
+                <h1>校园业务系统登录</h1>
+                <p class="net-subtitle">输入学号与密码即可快速进入校园网</p>
+            </header>
+            <form id="net-login-form" novalidate>
+                <div class="form-control">
+                    <label for="studentId">学号</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon" aria-hidden="true">👤</span>
+                        <input type="text" id="studentId" name="studentId" placeholder="请输入学号" autocomplete="off">
+                    </div>
+                    <p class="error-message" data-error-for="studentId"></p>
+                </div>
+                <div class="form-control">
+                    <label for="password">密码</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon" aria-hidden="true">🔒</span>
+                        <input type="password" id="password" name="password" placeholder="请输入密码">
+                    </div>
+                    <p class="error-message" data-error-for="password"></p>
+                </div>
+                <div class="form-control checkbox-row">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberId">
+                        <span>记住学号</span>
+                    </label>
+                    <a href="#" class="form-link">忘记密码？</a>
+                </div>
+                <button type="submit" class="submit-button">登 录</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <script src="static/js/NET.js"></script>
+</body>
+</html>

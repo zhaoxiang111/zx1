@@ -1,0 +1,110 @@
+/* 校园音影播放区域样式 */
+.video-play-section {
+    padding: 40px 0;
+    background-color: var(--light-gray);
+}
+
+.video-play-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.video-section-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--primary-blue);
+    font-size: 24px;
+    font-weight: 600;
+    width: 100%;
+}
+
+/* 左侧快速链接区域（纵向排列） */
+.video-quick-links {
+    flex: 0 0 200px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.video-links-title {
+    color: var(--primary-blue);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.video-links-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.video-link-item {
+    display: block;
+    padding: 12px 16px;
+    background-color: var(--neutral-100);
+    color: var(--primary-blue);
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    border: 1px solid var(--neutral-200);
+}
+
+.video-link-item:hover {
+    background-color: var(--primary-blue);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 2px 4px rgba(0, 102, 179, 0.2);
+}
+
+/* 右侧视频展示区域 */
+.video-display-area {
+    flex: 1;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.video-player-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.video-player-wrapper video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .video-play-container {
+        flex-direction: column;
+    }
+
+    .video-quick-links {
+        flex: none;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .video-links-vertical {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .video-link-item {
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+}

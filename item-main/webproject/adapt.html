@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备检测与跳转 - 湖南信息学院</title>
+    <link rel="stylesheet" href="static/css/adapt.css">
+</head>
+<body>
+    <div class="container">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h1>正在检测您的设备...</h1>
+            <p>请稍候，系统正在为您匹配最佳浏览体验</p>
+            <div class="device-info">
+                <div class="info-item">
+                    <span class="label">设备类型：</span>
+                    <span id="device-type">检测中...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">操作系统：</span>
+                    <span id="os-info">检测中...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">浏览器：</span>
+                    <span id="browser-info">检测中...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="redirect-info" id="redirect-info" style="display: none;">
+            <div class="redirect-card">
+                <div class="redirect-icon">📱</div>
+                <h2>检测到移动设备</h2>
+                <p>正在为您跳转到移动端优化页面</p>
+                <div class="countdown">
+                    <span id="countdown-text">3秒后自动跳转</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="redirect-now" class="btn btn-primary">立即跳转</button>
+                    <button id="stay-here" class="btn btn-secondary">留在当前页面</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="static/js/adapt.js"></script>
+</body>
+</html>
